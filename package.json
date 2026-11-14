@@ -1,0 +1,84 @@
+{
+  "name": "@modelhub-solutions/multitenancy",
+  "version": "0.1.0",
+  "description": "Claim-based multi-tenancy for Node.js and Prisma. The tenant comes from the signed-in user's token, and a Prisma Client extension keeps every query and every write inside that tenant.",
+  "keywords": [
+    "multi-tenancy",
+    "multitenancy",
+    "multi-tenant",
+    "saas",
+    "tenant",
+    "prisma",
+    "prisma-extension",
+    "express",
+    "jwt",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "ModelHub Solutions Ltd",
+  "homepage": "https://github.com/modelhub-solutions/multitenancy-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/modelhub-solutions/multitenancy-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/modelhub-solutions/multitenancy-js/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./prisma": {
+      "types": "./dist/prisma.d.ts",
+      "default": "./dist/prisma.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "pretest": "prisma generate && prisma migrate diff --from-empty --to-schema test/prisma/schema.prisma --script --output test/prisma/schema.sql",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "@prisma/client": ">=7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@prisma/client": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.2",
+    "better-sqlite3": "^12.11.1",
+    "express": "^5.3.0",
+    "prisma": "^7.10.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  },
+  "allowScripts": {
+    "prisma": true,
+    "@prisma/engines": true,
+    "better-sqlite3": true
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,34 @@
+// Test schema: a vet practice SaaS. Practice groups are tenants; clinics are sub-tenants.
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Appointment {
+  id          Int      @id @default(autoincrement())
+  tenantId    String
+  subTenantId String?
+  petName     String
+  startsAt    DateTime @default(now())
+
+  @@index([tenantId])
+}
+
+model Invoice {
+  id       Int    @id @default(autoincrement())
+  practice String
+  number   String
+  amount   Int
+
+  @@unique([practice, number])
+}
+
+// Shared reference data: not tenant-owned, so never filtered.
+model Breed {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+}
