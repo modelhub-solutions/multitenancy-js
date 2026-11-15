@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Published from GitHub Actions with npm Trusted Publishing, so this version and later ones carry a provenance statement that links each one to the commit and workflow run that built it. No code changes.
+
 ## 0.1.0
 
 First release: a Node.js port of [ModelHub.MultiTenancy](https://github.com/modelhub-solutions/ModelHub.MultiTenancy) for .NET.

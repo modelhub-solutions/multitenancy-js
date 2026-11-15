@@ -1,6 +1,6 @@
 {
   "name": "@modelhub-solutions/multitenancy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claim-based multi-tenancy for Node.js and Prisma. The tenant comes from the signed-in user's token, and a Prisma Client extension keeps every query and every write inside that tenant.",
   "keywords": [
     "multi-tenancy",
