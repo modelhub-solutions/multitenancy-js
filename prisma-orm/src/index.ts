@@ -55,7 +55,8 @@ interface TableRule {
 type Node = any;
 
 /**
- * Prisma ORM 8 middleware that keeps every statement on a tenant-owned table inside the current tenant.
+ * Prisma ORM 8 middleware that scopes statements on the listed models to the current tenant
+ * (platform admins see every tenant).
  *
  * - Reads, updates and deletes get `tenantId = <current tenant>` added to their WHERE, including the nested reads
  *   that `.include(...)` sends and tables joined in. A platform admin who isn't impersonating sees every tenant;
