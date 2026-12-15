@@ -10,6 +10,8 @@ The tenant comes from the signed-in user's token, and one Prisma Client extensio
 
 This is the Node.js port of [ModelHub.MultiTenancy](https://github.com/modelhub-solutions/ModelHub.MultiTenancy) for .NET, which was extracted from [StrideWell](https://stridewell.app), a multi-tenant SaaS platform for gyms and coaches.
 
+Listed on Prisma's [community extensions](https://www.prisma.io/docs/orm/v7/prisma-client/client-extensions/extension-examples) page.
+
 ```
 npm install @modelhub-solutions/multitenancy
 ```
