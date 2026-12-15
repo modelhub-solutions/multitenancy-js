@@ -16,6 +16,8 @@ npm install @modelhub-solutions/multitenancy
 
 Node.js 22 or later. The Prisma extension needs Prisma 7. Written in TypeScript; ships ESM with type definitions.
 
+**Using Prisma ORM 8?** Prisma 8 removes `$extends`, so use [`@modelhub-solutions/prisma-orm-multitenancy`](prisma-orm#readme) (experimental) with this package: the same tenant rules as Prisma 8 middleware.
+
 ## What you get
 
 - **No tenant store to configure.** The tenant id is a claim in the user's token.

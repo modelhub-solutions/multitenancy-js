@@ -1,0 +1,78 @@
+{
+  "name": "@modelhub-solutions/prisma-orm-multitenancy",
+  "version": "0.1.0",
+  "description": "Claim-based multi-tenancy for Prisma ORM 8: middleware that keeps every query and every write on a tenant-owned table inside the signed-in user's tenant. Experimental while Prisma 8 is a release candidate.",
+  "keywords": [
+    "prisma-orm-extension",
+    "prisma",
+    "prisma-orm",
+    "middleware",
+    "multi-tenancy",
+    "multitenancy",
+    "multi-tenant",
+    "saas",
+    "tenant",
+    "postgresql"
+  ],
+  "license": "MIT",
+  "author": "ModelHub Solutions Ltd",
+  "homepage": "https://github.com/modelhub-solutions/multitenancy-js/tree/main/prisma-orm#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/modelhub-solutions/multitenancy-js.git",
+    "directory": "prisma-orm"
+  },
+  "bugs": {
+    "url": "https://github.com/modelhub-solutions/multitenancy-js/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "check-pins": "node scripts/check-pins.mjs",
+    "pretest": "prisma contract emit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run check-pins && npm run build"
+  },
+  "peerDependencies": {
+    "@modelhub-solutions/multitenancy": "^0.1.1",
+    "@prisma/orm-postgres": "8.0.0-rc.28"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@electric-sql/pglite-socket": "0.3.4",
+    "@modelhub-solutions/multitenancy": "^0.1.1",
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "pg": "^8.23.1",
+    "prisma": "8.0.0-rc.43",
+    "temporal-polyfill": "^1.0.9",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

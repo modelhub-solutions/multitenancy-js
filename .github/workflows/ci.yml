@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v*", "prisma-orm-v*"]
   pull_request:
 
 permissions:
@@ -22,6 +22,30 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm pack --dry-run
+
+  test-prisma-orm:
+    # @modelhub-solutions/prisma-orm-multitenancy (prisma-orm/): the Prisma ORM 8 middleware. Its tests run against
+    # an in-memory PostgreSQL (PGlite), so no database service is needed.
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    defaults:
+      run:
+        working-directory: prisma-orm
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: prisma-orm/package-lock.json
+      - run: npm ci
+      - run: npm run check-pins
       - run: npm test
       - run: npm run typecheck
       - run: npm run build
@@ -53,6 +77,45 @@ jobs:
           fi
       - name: Skip versions already on npm
         # The first version of each package was published by hand, so its tag has nothing to publish.
+        id: published
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          version="$(node -p "require('./package.json').version")"
+          if npm view "$name@$version" version > /dev/null 2>&1; then
+            echo "$name@$version is already on npm, so there is nothing to publish."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm ci
+        if: steps.published.outputs.skip != 'true'
+      - run: npm publish
+        if: steps.published.outputs.skip != 'true'
+
+  publish-prisma-orm:
+    # Publishes prisma-orm/ when a tag like prisma-orm-v0.1.0 is pushed, the same way as the job above. Needs its own
+    # trusted publisher on npmjs.com for @modelhub-solutions/prisma-orm-multitenancy, this repo and ci.yml.
+    if: startsWith(github.ref, 'refs/tags/prisma-orm-v')
+    needs: test-prisma-orm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    defaults:
+      run:
+        working-directory: prisma-orm
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "prisma-orm-v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $version" >&2
+            exit 1
+          fi
+      - name: Skip versions already on npm
         id: published
         run: |
           name="$(node -p "require('./package.json').name")"

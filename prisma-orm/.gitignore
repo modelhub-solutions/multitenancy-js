@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+# Written by `prisma contract emit` before each test run.
+test/prisma/contract.json
+test/prisma/contract.d.ts
+# Written by `prisma db init` in the test setup.
+migrations/

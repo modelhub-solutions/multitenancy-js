@@ -1,0 +1,38 @@
+// use prisma-8
+// Test contract: a vet practice SaaS. Practice groups are tenants; clinics are sub-tenants.
+
+model Vet {
+  id           Int           @id @default(autoincrement())
+  tenantId     String
+  name         String
+  appointments Appointment[]
+
+  @@index([tenantId])
+}
+
+model Appointment {
+  id          Int     @id @default(autoincrement())
+  tenantId    String
+  subTenantId String?
+  petName     String
+  vet         Vet?    @relation(fields: [vetId], references: [id])
+  vetId       Int?
+
+  @@index([tenantId])
+}
+
+// A model whose table and tenant column have other names in the database.
+model Invoice {
+  id       Int    @id @default(autoincrement())
+  practice String @map("practice_id")
+  number   String
+  amount   Int
+
+  @@map("invoices")
+}
+
+// Shared reference data: not tenant-owned, so never filtered.
+model Breed {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+}
