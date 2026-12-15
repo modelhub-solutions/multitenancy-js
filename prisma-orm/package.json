@@ -1,6 +1,6 @@
 {
   "name": "@modelhub-solutions/prisma-orm-multitenancy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claim-based multi-tenancy for Prisma ORM 8: middleware that scopes reads and writes on the models you list to the signed-in user's tenant. Experimental while Prisma 8 is a release candidate.",
   "keywords": [
     "prisma-orm-extension",
