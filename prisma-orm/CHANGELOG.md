@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- The README and npm description now say that tenant scoping covers the models you list in `models`, and that
+  platform admins see every tenant. No code changes.
+
 ## 0.1.0 (experimental)
 
 First release, for Prisma ORM 8 release candidate `@prisma/orm-postgres` 8.0.0-rc.28 (PostgreSQL).
