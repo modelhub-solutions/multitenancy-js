@@ -5,7 +5,8 @@
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 **Claim-based multi-tenancy for Prisma ORM 8.**
-Middleware that keeps every query and every write on a tenant-owned table inside the signed-in user's tenant.
+Middleware that scopes reads and writes on the models you list to the signed-in user's tenant. Platform admins can
+see every tenant.
 
 > **Experimental.** Prisma ORM 8 is a release candidate, and Prisma promises no compatibility between release
 > candidates. This version is built and tested against `@prisma/orm-postgres` **8.0.0-rc.28**, and lists that exact
