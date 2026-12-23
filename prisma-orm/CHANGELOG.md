@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.2
+
+- Supports Prisma ORM 8.0.1, the first generally available release, and later 8.x releases: `@prisma/orm-postgres`
+  is now `^8.0.1` in both `dependencies` and `peerDependencies`, instead of exactly `8.0.0-rc.28`. No longer
+  marked experimental.
+- No changes to the middleware; all tests pass on 8.0.1. Note that Prisma 8.0.1 refuses `updateAll()` and
+  `deleteAll()` with no filter: write `where(all())` to change every row on purpose (still limited to the current
+  tenant). Single-row writes are now `updateFirst()` and `deleteFirst()`.
+
 ## 0.1.1
 
 - The README and npm description now say that tenant scoping covers the models you list in `models`, and that

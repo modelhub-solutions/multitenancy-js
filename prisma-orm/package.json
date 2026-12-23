@@ -1,7 +1,7 @@
 {
   "name": "@modelhub-solutions/prisma-orm-multitenancy",
-  "version": "0.1.1",
-  "description": "Claim-based multi-tenancy for Prisma ORM 8: middleware that scopes reads and writes on the models you list to the signed-in user's tenant. Experimental while Prisma 8 is a release candidate.",
+  "version": "0.1.2",
+  "description": "Claim-based multi-tenancy for Prisma ORM 8: middleware that scopes reads and writes on the models you list to the signed-in user's tenant.",
   "keywords": [
     "prisma-orm-extension",
     "prisma",
@@ -51,23 +51,26 @@
     "test": "vitest run",
     "prepublishOnly": "npm run check-pins && npm run build"
   },
+  "dependencies": {
+    "@prisma/orm-postgres": "^8.0.1"
+  },
   "peerDependencies": {
     "@modelhub-solutions/multitenancy": "^0.1.1",
-    "@prisma/orm-postgres": "8.0.0-rc.28"
+    "@prisma/orm-postgres": "^8.0.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.3",
     "@electric-sql/pglite-socket": "0.3.4",
     "@modelhub-solutions/multitenancy": "^0.1.1",
-    "@prisma/orm-family-sql": "8.0.0-rc.28",
-    "@prisma/orm-framework": "8.0.0-rc.28",
-    "@prisma/orm-postgres": "8.0.0-rc.28",
-    "@prisma/orm-target-postgres": "8.0.0-rc.28",
-    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@prisma/orm-family-sql": "^8.0.1",
+    "@prisma/orm-framework": "^8.0.1",
+    "@prisma/orm-postgres": "^8.0.1",
+    "@prisma/orm-target-postgres": "^8.0.1",
+    "@prisma/orm-toolchain": "^8.0.1",
     "@types/node": "^24.19.2",
     "@types/pg": "^8.23.1",
     "pg": "^8.23.1",
-    "prisma": "8.0.0-rc.43",
+    "prisma": "^8.0.1",
     "temporal-polyfill": "^1.0.9",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
