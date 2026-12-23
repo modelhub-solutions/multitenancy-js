@@ -1,30 +1,29 @@
-// Prisma's rule for extensions while Prisma 8 is a release candidate: every @prisma/orm-* package is a peer or
-// development dependency at one exact version, never a range and never an ordinary dependency.
+// Prisma's rule for extensions now that Prisma ORM 8 is generally available: @prisma/orm-postgres is in both
+// dependencies and peerDependencies with the same caret range on 8.x (such as ^8.0.1), so one release covers later
+// 8.x versions. Every @prisma/orm-* package uses that one range, so the tests run against a single Prisma version.
 import { readFileSync } from 'node:fs';
 
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
 const errors = [];
-const versions = new Set();
-for (const field of ['dependencies', 'optionalDependencies']) {
-  for (const name of Object.keys(pkg[field] ?? {})) {
-    if (name.startsWith('@prisma/orm-')) errors.push(`${name} is in ${field}; make it a peer and dev dependency.`);
-  }
+const ranges = new Set();
+const required = '@prisma/orm-postgres';
+
+for (const field of ['dependencies', 'peerDependencies']) {
+  if (!pkg[field]?.[required]) errors.push(`${required} must be in ${field}.`);
 }
-for (const field of ['peerDependencies', 'devDependencies']) {
+if (pkg.optionalDependencies && Object.keys(pkg.optionalDependencies).some((n) => n.startsWith('@prisma/orm-'))) {
+  errors.push('@prisma/orm-* packages must not be optional dependencies.');
+}
+for (const field of ['dependencies', 'peerDependencies', 'devDependencies']) {
   for (const [name, range] of Object.entries(pkg[field] ?? {})) {
     if (!name.startsWith('@prisma/orm-')) continue;
-    if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(range)) errors.push(`${field}.${name} is "${range}", not an exact version.`);
-    versions.add(range);
+    if (!/^\^8\.\d+\.\d+$/.test(range)) errors.push(`${field}.${name} is "${range}", not a caret range on 8.x such as ^8.0.1.`);
+    ranges.add(range);
   }
 }
-for (const [name, range] of Object.entries(pkg.peerDependencies ?? {})) {
-  if (name.startsWith('@prisma/orm-') && pkg.devDependencies?.[name] !== range) {
-    errors.push(`${name} must be a dev dependency at ${range} too.`);
-  }
-}
-if (versions.size > 1) errors.push(`@prisma/orm-* packages use more than one version: ${[...versions].join(', ')}.`);
+if (ranges.size > 1) errors.push(`@prisma/orm-* packages use more than one range: ${[...ranges].join(', ')}.`);
 if (errors.length > 0) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
-console.log(`Prisma pins OK: ${[...versions].join(', ')}`);
+console.log(`Prisma ranges OK: ${[...ranges].join(', ')}`);

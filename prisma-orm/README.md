@@ -8,10 +8,8 @@
 Middleware that scopes reads and writes on the models you list to the signed-in user's tenant. Platform admins can
 see every tenant.
 
-> **Experimental.** Prisma ORM 8 is a release candidate, and Prisma promises no compatibility between release
-> candidates. This version is built and tested against `@prisma/orm-postgres` **8.0.0-rc.28**, and lists that exact
-> version as a peer dependency, as Prisma asks of extensions until 8.0. Expect a new version for each release
-> candidate. For Prisma 7, use [`@modelhub-solutions/multitenancy`](https://www.npmjs.com/package/@modelhub-solutions/multitenancy)'s
+> Built and tested against Prisma ORM **8.0.1** (`@prisma/orm-postgres`), and accepts any later 8.x release
+> (`^8.0.1`). For Prisma 7, use [`@modelhub-solutions/multitenancy`](https://www.npmjs.com/package/@modelhub-solutions/multitenancy)'s
 > Prisma Client extension instead.
 
 Prisma ORM 8 removes `$extends`, so the Prisma 7 extension can't run on it. This package does the same job as
@@ -23,7 +21,7 @@ middleware reads the tenant from the user's token, and `runAsTenant(...)` sets i
 npm install @modelhub-solutions/prisma-orm-multitenancy @modelhub-solutions/multitenancy
 ```
 
-Node.js 22.18 or later, PostgreSQL, Prisma ORM 8 (`@prisma/orm-postgres` 8.0.0-rc.28).
+Node.js 22.18 or later, PostgreSQL, Prisma ORM 8.0.1 or a later 8.x release (`@prisma/orm-postgres` `^8.0.1`).
 
 ## Use it
 
@@ -98,7 +96,7 @@ Rows loaded with `.include(...)` are filtered too, which the Prisma 7 extension 
 ## Development
 
 `npm test` emits the test contract and runs the tests against an in-memory PostgreSQL ([PGlite](https://pglite.dev)),
-so no database install is needed. `npm run check-pins` checks the exact Prisma versions.
+so no database install is needed. `npm run check-pins` checks that every Prisma package uses the same `^8.x` range.
 
 ## Licence
 

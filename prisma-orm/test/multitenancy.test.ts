@@ -1,5 +1,6 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import postgres from '@prisma/orm-postgres/runtime';
+import { all } from '@prisma/orm-postgres/orm-client';
 import {
   platformAdminContext,
   runAsPlatformAdmin,
@@ -34,10 +35,10 @@ const raw = base.orm.public as any;
 const orm = db.orm.public as any;
 
 beforeEach(async () => {
-  await raw.Appointment.deleteAll();
-  await raw.Vet.deleteAll();
-  await raw.Invoice.deleteAll();
-  await raw.Breed.deleteAll();
+  await raw.Appointment.where(all()).deleteAll();
+  await raw.Vet.where(all()).deleteAll();
+  await raw.Invoice.where(all()).deleteAll();
+  await raw.Breed.where(all()).deleteAll();
   const northVet = (await raw.Vet.create({ tenantId: NORTHFIELD, name: 'Dr North' })).id;
   const riverVet = (await raw.Vet.create({ tenantId: RIVERSIDE, name: 'Dr River' })).id;
   await raw.Appointment.createAll([
@@ -166,7 +167,7 @@ describe('sub-tenants', () => {
   });
 
   it("doesn't let a sub-tenant user update another sub-tenant's rows", async () => {
-    const rows = await runAsTenant(NORTHFIELD, () => orm.Appointment.updateAll({ petName: 'Renamed' }), [YORK]);
+    const rows = await runAsTenant(NORTHFIELD, () => orm.Appointment.where(all()).updateAll({ petName: 'Renamed' }), [YORK]);
     expect(rows).toHaveLength(1);
     expect(names(await raw.Appointment.where({ tenantId: NORTHFIELD }).all())).toEqual(['Biscuit', 'Group-wide', 'Renamed']);
   });
@@ -212,31 +213,31 @@ describe('creates', () => {
 describe('updates and deletes', () => {
   it("can't update another tenant's row, even by id", async () => {
     const rolo = (await raw.Appointment.where({ petName: 'Rolo' }).first()).id;
-    const result = await runAsTenant(NORTHFIELD, () => orm.Appointment.where({ id: rolo }).update({ petName: 'Hacked' }));
+    const result = await runAsTenant(NORTHFIELD, () => orm.Appointment.where({ id: rolo }).updateFirst({ petName: 'Hacked' }));
     expect(result).toBeNull();
     expect((await raw.Appointment.where({ id: rolo }).first()).petName).toBe('Rolo');
   });
 
   it('limits updateAll to the tenant', async () => {
-    const rows = await runAsTenant(NORTHFIELD, () => orm.Appointment.updateAll({ petName: 'Renamed' }));
+    const rows = await runAsTenant(NORTHFIELD, () => orm.Appointment.where(all()).updateAll({ petName: 'Renamed' }));
     expect(rows).toHaveLength(3);
     expect(names(await raw.Appointment.where({ tenantId: RIVERSIDE }).all())).toEqual(['Leaky', 'Rolo']);
   });
 
   it('refuses moving a row to another tenant', async () => {
     await expect(
-      runAsTenant(NORTHFIELD, () => orm.Appointment.where({ petName: 'Biscuit' }).update({ tenantId: RIVERSIDE })),
+      runAsTenant(NORTHFIELD, () => orm.Appointment.where({ petName: 'Biscuit' }).updateFirst({ tenantId: RIVERSIDE })),
     ).rejects.toBeInstanceOf(TenantMismatchError);
   });
 
   it('limits deleteAll to the tenant', async () => {
-    await runAsTenant(RIVERSIDE, () => orm.Appointment.deleteAll());
+    await runAsTenant(RIVERSIDE, () => orm.Appointment.where(all()).deleteAll());
     expect(await runAsPlatformAdmin(count)).toBe(3);
   });
 
   it("can't delete another tenant's row by id", async () => {
     const biscuit = (await raw.Appointment.where({ petName: 'Biscuit' }).first()).id;
-    await runAsTenant(RIVERSIDE, () => orm.Appointment.where({ id: biscuit }).delete());
+    await runAsTenant(RIVERSIDE, () => orm.Appointment.where({ id: biscuit }).deleteFirst());
     expect(await raw.Appointment.where({ id: biscuit }).first()).not.toBeNull();
   });
 });
